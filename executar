@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -eu
+cd -- "$(dirname "$0")"
+export PYTHONPATH="$PWD/desktop:$PWD/busca:$PWD/busca/gestor"
+py="$PWD/desktop/.venv/bin/python"
+case "$1" in
+  rede)
+    case "$(cat rede/modo)" in
+      direct) arquivo=compose.yaml;;
+      gluetun) arquivo=compose.vpn.yaml;;
+      *) echo 'Confira rede/modo' >&2; exit 1;;
+    esac
+    shift
+    cd rede
+    exec docker compose -f "$arquivo" "$@";;
+  busca) cd busca; exec "$py" server.py;;
+  ocr) cd busca; exec "$py" gestor/pdf_jobs.py;;
+  dicionarios) cd busca; exec "$py" gestor/dicionarios.py;;
+  vetores) cd busca; exec "$py" vector_index.py;;
+  gestor) shift; cd busca; exec "$py" gestor/main.py "$@";;
+  app) exec bash desktop/run.sh;;
+  *) echo 'Use rede, busca, gestor, app, ocr, dicionarios ou vetores'; exit 2;;
+esac

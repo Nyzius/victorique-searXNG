@@ -1,0 +1,91 @@
+# Read the documentation before extending the defaults:
+# https://docs.searxng.org/admin/settings/
+
+use_default_settings: true
+
+server:
+  secret_key: "nq9rUljoq4ys8zTK4yy44pofdGitODeV"
+  image_proxy: true
+
+general:
+  instance_name: "Victorique + SearXNG"
+search:
+  default_lang: "pt-BR"
+  formats: [html, json]
+ui:
+  default_locale: "pt-BR"
+  center_alignment: true
+  theme_args:
+    simple_style: dark
+engines:
+- name: google cse
+  timeout: 6.0
+  weight: 1.1
+- name: github
+  timeout: 4.0
+  weight: 1.15
+- name: stackoverflow
+  timeout: 4.0
+  weight: 1.1
+- name: yahoo
+  disabled: false
+  timeout: 6.0
+  weight: 1.0
+- name: mwmbl
+  timeout: 6.0
+  weight: 0.8
+- name: duckduckgo
+  timeout: 6.0
+  weight: 1.0
+- name: bing news
+  timeout: 6.0
+  weight: 1.1
+- name: brave.news
+  timeout: 6.0
+  weight: 1.0
+- name: crossref
+  timeout: 7.0
+  weight: 1.0
+- name: openalex
+  timeout: 7.0
+  weight: 1.0
+- name: arxiv
+  timeout: 7.0
+  weight: 1.1
+- name: duckduckgo web
+  disabled: true
+  timeout: 6.0
+- name: encyclosearch
+  timeout: 6.0
+- name: wiby
+  timeout: 6.0
+- name: bing images
+  timeout: 6.0
+- name: brave.images
+  timeout: 6.0
+- name: openverse
+  timeout: 6.0
+- name: flickr
+  timeout: 6.0
+- name: wikicommons.images
+  timeout: 6.0
+- name: google news
+  timeout: 6.0
+- name: duckduckgo news
+  timeout: 6.0
+- name: semantic scholar
+  timeout: 7.0
+- name: openairepublications
+  timeout: 7.0
+- name: europepmc
+  timeout: 7.0
+- name: google scholar
+  timeout: 7.0
+hostnames:
+  high_priority:
+    - '(^|.*\.)docs\.python\.org$'
+    - '(^|.*\.)docs\.searxng\.org$'
+    - '(^|.*\.)wiki\.archlinux\.org$'
+    - '(^|.*\.)developer\.mozilla\.org$'
+  low_priority:
+    - '(^|.*\.)quora\.com$'

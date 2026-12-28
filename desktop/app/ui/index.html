@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-accent="terracota">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victorique</title>
+  <link rel="icon" href="/api/avatar/photo">
+  <link rel="stylesheet" href="/ui/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/ui/css/style.css">
+  <link rel="stylesheet" href="/ui/css/voice.css">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+      <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+      <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 3.8a6 6 0 0 0-8.5 0L5 10.5V19h8.5l6.7-6.7a6 6 0 0 0 0-8.5zM16 8L2 22M17.5 15H9"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M19 9h3M19 15h3M2 9h3M2 15h3"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1 3.7A1.5 1.5 0 0 1 12 22z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16.5" cy="10.5" r="1"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M20 12c0 1.7-3.6 3-8 3s-8-1.3-8-3M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+      <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></symbol>
+      <symbol id="i-unarchive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M12 18v-6M9.5 14.5L12 12l2.5 2.5"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+      <symbol id="i-shelves" viewBox="0 0 24 24"><path d="M3 21h18M3 12h18M3 3v18M21 3v18"/><path d="M6 12V6M9 12V5M13 12V7l3-1 1 6M6 21v-5M9 21v-6M14 21v-4"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V17h5v-1.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-layout" id="appLayout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark" id="brandAvatar">V</div>
+          <span class="brand-name" id="brandName">Victorique</span>
+          <button class="icon-btn" id="btnCollapseSidebar" title="Recolher barra lateral (Ctrl+B)" aria-label="Recolher barra lateral">
+            <svg class="ic"><use href="#i-sidebar"/></svg>
+          </button>
+        </div>
+
+        <button class="new-chat-btn" id="btnNewChat" title="Nova conversa (Ctrl+Shift+O)">
+          <span class="new-chat-icon"><svg class="ic"><use href="#i-plus"/></svg></span>
+          Nova conversa
+        </button>
+
+        <div class="vic-status" id="vicStatus" data-state="acordada">
+          <span class="vic-dot"></span><span class="vic-state" id="vicState">Acordada</span>
+          <span class="life-quiet" id="lifeQuietNote" hidden></span>
+          <button class="icon-btn vic-call" id="btnMascotCall" type="button" title="Trazer a Victorique de volta à área de trabalho" aria-label="Trazer a Victorique de volta" hidden>
+            <svg class="ic"><use href="#i-sparkle"/></svg>
+          </button>
+          <button class="icon-btn life-dnd" id="btnLifeDnd" type="button" title="Não perturbar: ela não puxa assunto" aria-label="Não perturbar" aria-pressed="false">
+            <svg class="ic"><use href="#i-moon"/></svg>
+          </button>
+        </div>
+
+        <nav class="side-nav" aria-label="Seções">
+          <button class="nav-tab active" data-tab="conversations"><svg class="ic"><use href="#i-chat"/></svg>Conversas</button>
+          <button class="nav-tab" data-tab="projects"><svg class="ic"><use href="#i-folder"/></svg>Casos</button>
+          <button class="nav-tab" data-tab="hall"><svg class="ic"><use href="#i-book"/></svg>Biblioteca<span class="nav-badge" id="libraryBadge" hidden></span></button>
+          <button class="nav-tab" data-tab="library"><svg class="ic"><use href="#i-file"/></svg>Documentos</button>
+          <button class="nav-tab" data-tab="memories"><svg class="ic"><use href="#i-bookmark"/></svg>Memórias</button>
+          <button class="nav-tab" data-tab="organizer"><svg class="ic"><use href="#i-shelves"/></svg>Organizador</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-content">
+        <div class="tab-pane active" id="paneConversations">
+          <label class="search-box">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input type="text" id="searchConversations" placeholder="Buscar conversas (Ctrl+K)">
+          </label>
+          <div class="conversations-list" id="conversationsList"></div>
+        </div>
+
+        <div class="tab-pane" id="paneProjects">
+          <div class="pane-header">
+            <h3>Casos abertos</h3>
+            <button class="chip-btn" id="btnCreateProject"><svg class="ic"><use href="#i-plus"/></svg>Novo caso</button>
+          </div>
+          <div class="projects-list" id="projectsList"></div>
+          <details class="archived-cases" id="archivedCases" hidden>
+            <summary id="archivedSummary">Casos arquivados</summary>
+            <div class="projects-list" id="archivedList"></div>
+          </details>
+        </div>
+
+        <div class="tab-pane" id="paneHall">
+          <div class="pane-header">
+            <h3>Seções</h3>
+            <button class="chip-btn" id="btnHallAdd" type="button"><svg class="ic"><use href="#i-plus"/></svg>Nova seção</button>
+          </div>
+          <form class="hall-add" id="hallAddForm" hidden>
+            <label for="hallPath">Pasta</label>
+            <div class="hall-add-row">
+              <input type="text" id="hallPath" placeholder="C:\Users\…\Projetos" autocomplete="off" spellcheck="false">
+              <button class="btn btn-secondary btn-sm" id="btnHallPick" type="button">Escolher…</button>
+            </div>
+            <label for="hallName">Nome na estante <span class="hall-optional">(opcional)</span></label>
+            <input type="text" id="hallName" maxlength="40" placeholder="O nome da pasta" autocomplete="off">
+            <p class="hall-add-error" id="hallAddError" role="alert" hidden></p>
+            <div class="hall-add-actions">
+              <button class="btn btn-ghost btn-sm" id="btnHallCancel" type="button">Cancelar</button>
+              <button class="btn btn-primary btn-sm" type="submit">Adicionar seção</button>
+            </div>
+          </form>
+          <div class="hall-sections" id="hallSections"></div>
+          <p class="pane-note">Ela lê e consulta as pastas da Biblioteca à vontade. Criar, mover e excluir arquivos continua pedindo a sua autorização.</p>
+        </div>
+
+        <div class="tab-pane" id="paneLibrary">
+          <div class="pane-header">
+            <h3>Documentos</h3>
+            <button class="chip-btn" id="btnUploadDoc"><svg class="ic"><use href="#i-plus"/></svg>Importar</button>
+          </div>
+          <div class="documents-list" id="documentsList"></div>
+        </div>
+
+        <div class="tab-pane" id="paneMemories">
+          <div class="pane-header">
+            <h3>Memórias fixas</h3>
+            <button class="chip-btn" id="btnCreateMemory"><svg class="ic"><use href="#i-plus"/></svg>Adicionar</button>
+          </div>
+          <div class="memories-list" id="memoriesList"></div>
+        </div>
+
+        <div class="tab-pane" id="paneOrganizer">
+          <div class="pane-header">
+            <h3>Arquivos movidos</h3>
+          </div>
+          <p class="pane-note">Nada é apagado: descartes vão para a pasta <code>_Quarentena</code> (a Reserva). Cada lote pode ser desfeito aqui.</p>
+          <div class="operations-list" id="operationsList"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="user-row" id="btnOpenSettings" title="Configurações (Ctrl+,)">
+          <span class="user-avatar" id="userAvatar">?</span>
+          <span class="user-meta">
+            <span class="user-name" id="userNameLabel">Você</span>
+            <span class="status-indicator" id="statusPill">Verificando…</span>
+          </span>
+          <svg class="ic"><use href="#i-sliders"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-main is-empty" id="chatMain">
+      <header class="chat-header">
+        <button class="icon-btn" id="btnExpandSidebar" title="Mostrar barra lateral (Ctrl+B)" aria-label="Mostrar barra lateral">
+          <svg class="ic"><use href="#i-sidebar"/></svg>
+        </button>
+        <div class="chat-header-info">
+          <h2 id="currentChatTitle" title="Clique para renomear">Nova conversa</h2>
+          <span class="tag tag-project" id="activeProjectTag" hidden></span>
+          <span class="tag tag-claude" id="claudeBadge" hidden title="Neste modo as mensagens são processadas pela Anthropic, não no seu computador.">Dados enviados à Anthropic</span>
+        </div>
+        <div class="chat-header-actions">
+          <button class="icon-btn" id="btnExportChat" title="Exportar conversa em Markdown" aria-label="Exportar conversa"><svg class="ic"><use href="#i-download"/></svg></button>
+          <button class="icon-btn danger" id="btnDeleteChat" title="Excluir conversa" aria-label="Excluir conversa"><svg class="ic"><use href="#i-trash"/></svg></button>
+        </div>
+      </header>
+
+      <section class="messages-container" id="messagesContainer">
+        <div class="thread">
+          <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-mark" id="welcomeAvatar">V</div>
+            <h1 id="welcomeGreeting">Boa noite</h1>
+            <p class="welcome-sub" id="welcomeSub">Em que mistério vamos mexer hoje?</p>
+          </div>
+          <div class="messages-list" id="messagesList"></div>
+        </div>
+      </section>
+
+      <footer class="chat-input-area">
+        <div class="composer-wrap">
+          <div class="chat-voice-activity" id="chatVoiceActivity" role="status" hidden>
+            <span></span><progress aria-hidden="true"></progress>
+          </div>
+          <div class="auth-bar" id="authBar" hidden>
+            <div class="auth-icon"><svg class="ic"><use href="#i-shield"/></svg></div>
+            <div class="auth-info">
+              <strong id="authTitle">Ação requer autorização</strong>
+              <p id="authDesc">A assistente quer executar uma operação protegida.</p>
+              <ol class="auth-plan" id="authPlan" hidden></ol>
+              <details class="auth-details">
+                <summary>Ver detalhes</summary>
+                <pre class="auth-payload" id="authPayload"></pre>
+              </details>
+            </div>
+            <div class="auth-actions">
+              <button class="btn btn-secondary btn-sm" id="btnRejectAction">Recusar</button>
+              <button class="btn btn-primary btn-sm" id="btnApproveAction">Autorizar</button>
+            </div>
+          </div>
+
+          <div id="researchBar">
+            <select id="researchMode" aria-label="Modo de pesquisa">
+              <option value="auto">Pesquisa automática</option><option value="chat">Conversa</option>
+              <option value="works">Acervo</option><option value="dictionary">Dicionário</option>
+              <option value="papers">Acadêmico</option><option value="books">Livros</option>
+              <option value="news">Notícias</option><option value="images">Imagens</option>
+              <option value="code">Código</option><option value="web">Internet</option>
+              <option value="deep">Investigação aprofundada</option>
+            </select>
+            <label><input type="checkbox" id="researchLocal"> Somente local</label>
+            <button type="button" id="researchImport">Receber pesquisa</button>
+            <span id="researchNet" hidden>Externo</span>
+            <button id="researchConfig" type="button">Filtros</button>
+            <button id="researchLibrary" type="button">Bibliografia</button>
+          </div>
+          <dialog id="researchPanel" class="researchDialog">
+            <h3>Pesquisa na conversa</h3><p id="researchHint"></p>
+            <label>Exposição<select id="researchStyle"><option value="natural">Victorique</option><option value="academic">Acadêmico</option><option value="scholastic">Disputa escolástica</option><option value="lullian">Arte luliana</option><option value="concrete">Dialética concreta</option><option value="debate">Debate</option><option value="compare">Comparação</option><option value="exegesis">Exegese</option></select></label>
+            <label>Leitura de fontes<select id="researchDepth"><option value="quick">Rápida</option><option value="normal" selected>Normal</option><option value="deep">Aprofundada</option></select></label>
+            <label><input type="checkbox" id="researchPriority"> Dar preferência temática aos autores do acervo</label>
+            <label><input type="checkbox" id="researchNotebook"> Consultar meu caderno entre conversas neste chat local</label>
+            <label>Prioridade de leitura<select id="researchLens">
+            <option value="balanced">Equilibrada</option><option value="suarez">Francisco Suárez</option>
+            <option value="lull">Raimundo Lúlio</option><option value="mfs">Mário Ferreira dos Santos</option>
+            <option value="objections">Objeções e posições contrárias</option></select></label>
+            <small>Orienta a seleção de fontes nesta conversa. O filtro de autor prevalece.</small>
+            <details id="coveragePanel"><summary>Cobertura semântica por biblioteca</summary><div id="coverageList"></div></details>
+            <label>Bibliotecas<select id="researchSites" multiple size="4"></select></label>
+            <small id="researchStatus"></small>
+            <label>Autor<select id="researchAuthor"></select></label>
+            <label>Obra<select id="researchBook"></select></label>
+            <label>Dicionário<select id="researchDictionary"></select></label>
+            <button id="researchClear" class="btn btn-secondary">Limpar filtros</button>
+            <label><input id="researchComments" type="checkbox"> Relacionar passagens com Catena Áurea, santos e outras obras locais</label>
+            <label>Comparar a primeira passagem bíblica
+              <select id="researchParallel">
+                <option value="">Desativado</option>
+                <option value="matos">Ave-Maria e Matos Soares</option>
+                <option value="vulgata">Ave-Maria e Vulgata Clementina</option>
+                <option value="neo">Ave-Maria e Nova Vulgata</option>
+              </select>
+            </label>
+            <small>Consulta o capítulo no site Bíblia Católica Online. Alinha por número de versículo.</small>
+            <label><input id="researchDefinitions" type="checkbox"> Pesquisar dentro das definições offline</label>
+            <label><input id="researchSemantic" type="checkbox"> Permitir Nomic sob demanda quando faltarem fontes pertinentes</label>
+            <label><input id="researchVerify" type="checkbox"> Revisar o apoio das fontes com o modelo local</label>
+            <label><input id="researchRemote" type="checkbox"> Consultar verbetes externos</label>
+            <label><input id="researchMemory" type="checkbox"> Memorizar trechos nesta conversa</label>
+            <small>Os links ficam com cada resposta. A memória também guarda trechos para perguntas de acompanhamento. As anotações são pessoais.</small>
+            <footer><button class="btn btn-secondary" id="researchCancel">Cancelar</button>
+            <button class="btn btn-primary" id="researchApply">Aplicar</button></footer>
+          </dialog>
+          <dialog id="researchArchive" class="researchDialog">
+            <h3>Bibliografia da conversa</h3>
+            <footer><button class="btn btn-secondary" id="researchCards">Caderno</button><button class="btn btn-secondary" id="researchCopy">Copiar bibliografia</button>
+            <button class="btn btn-primary" id="researchClose">Fechar</button></footer>
+            <div id="researchEntries"></div>
+          </dialog>
+          <form class="composer" id="chatForm">
+            <div class="attach-tray" id="attachTray" hidden aria-label="Anexos da mensagem"></div>
+            <textarea id="chatInput" placeholder="Pergunte qualquer coisa à Victorique" rows="1" aria-label="Mensagem"></textarea>
+            <div class="drop-hint" id="dropHint" hidden>Solte aqui para anexar à mensagem</div>
+            <div class="composer-bar">
+              <div class="composer-left">
+                <button type="button" class="icon-btn" id="btnCaptureScreen" title="Capturar janela ou tela para anexar" aria-label="Capturar tela">
+                  <svg class="ic"><use href="#i-screen"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btnAttachChat" title="Anexar imagens ou documentos à mensagem (ficam só nesta conversa; também dá para colar ou arrastar)" aria-label="Anexar à mensagem">
+                  <svg class="ic"><use href="#i-clip"/></svg>
+                </button>
+                <input type="file" id="chatFileInput" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.webp,.gif,.bmp,.pdf,.docx,.xlsx,.xlsm,.xls,.pptx,.csv,.tsv,.epub,.txt,.md,.json,.xml,.html,.yaml,.yml,.log,.py,.js,.ts,.css,.ini,.toml,.sql" hidden>
+                <input type="file" id="fileInput" accept=".pdf,.txt,.md,.docx,.epub,.xlsx,.xlsm,.xls,.pptx,.csv,.tsv" hidden>
+                <div class="menu-anchor">
+                  <button type="button" class="pill-btn" id="btnProfileMenu" title="Perfil da assistente" aria-haspopup="true">
+                    <span class="pill-avatar" id="profilePillAvatar">V</span>
+                    <span id="profilePillName">Victorique</span>
+                    <svg class="ic ic-sm"><use href="#i-down"/></svg>
+                  </button>
+                  <div class="popover" id="profileMenu" hidden role="menu"></div>
+                </div>
+                <button type="button" class="pill-btn think-toggle" id="btnDeepThinking" aria-pressed="false"
+                        title="Ativar ou desativar o raciocínio conforme o nível escolhido">
+                  <svg class="ic ic-sm"><use href="#i-bulb"/></svg>
+                  <span>Pensamento profundo</span>
+                </button>
+                <select id="reasoningLevel" class="pill-btn" aria-label="Intensidade do raciocínio" title="Automático reserva o raciocínio para tarefas complexas. Leve responde direto no Ollama e limita o raciocínio no llama.cpp.">
+                  <option value="auto">Automático</option>
+                  <option value="light">Leve</option>
+                  <option value="medium">Médio</option>
+                  <option value="high">Alto</option>
+                  <option value="maximum">Máximo</option>
+                </select>
+                <span class="turbo-badge" id="turboBadge" hidden title="Modo Turbo ligado: escrever arquivos e usar a internet não pede aprovação">
+                  <svg class="ic ic-sm"><use href="#i-bolt"/></svg>Turbo
+                </span>
+              </div>
+              <div class="composer-right">
+                <label class="mode-pill" title="Onde a Victorique pensa">
+                  <span class="status-dot" id="statusDot"></span>
+                  <select id="modeSelect" aria-label="Modo">
+                    <option value="llama-cpp">Local · llama.cpp</option>
+                    <option value="ollama">Local · Ollama</option>
+                    <option value="claude-code">Claude Code</option>
+                    <option value="codex">Codex</option>
+                    <option value="api">API personalizada</option>
+                  </select>
+                  <svg class="ic ic-sm"><use href="#i-down"/></svg>
+                </label>
+                <button type="button" class="icon-btn" id="btnVoiceListen" title="Ditar pelo microfone" aria-label="Ditar pelo microfone">
+                  <svg class="ic"><use href="#i-mic"/></svg>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnVoiceCancel" hidden>Cancelar ditado</button>
+                <button type="submit" class="send-btn" id="btnSend" title="Enviar" aria-label="Enviar">
+                  <svg class="ic"><use href="#i-up"/></svg>
+                </button>
+                <button type="button" class="send-btn stop" id="btnStop" title="Parar resposta" aria-label="Parar resposta" hidden>
+                  <svg class="ic"><use href="#i-stop"/></svg>
+                </button>
+              </div>
+            </div>
+          </form>
+          <div class="suggestions" id="suggestions"></div>
+          <p class="composer-note" id="composerNote">A Victorique pode errar. Confira informações importantes.</p>
+        </div>
+      </footer>
+
+      <section class="library-view" id="libraryView" hidden aria-labelledby="libraryTitle">
+        <header class="library-header">
+          <button class="icon-btn" id="btnLibrarySidebar" type="button" title="Mostrar barra lateral (Ctrl+B)" aria-label="Mostrar barra lateral">
+            <svg class="ic"><use href="#i-sidebar"/></svg>
+          </button>
+          <div class="library-heading">
+            <h2 id="libraryTitle">Biblioteca</h2>
+            <p class="library-status" id="libraryStatus" aria-live="polite">Olhando as estantes</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnLibraryCall" type="button" hidden>Chamar a Victorique</button>
+          <span class="library-count" id="libraryCount"></span>
+        </header>
+        <div class="library-stage" id="libraryStage">
+          <canvas id="libraryCanvas" tabindex="0" aria-label="O salão da Biblioteca: cada estante é uma pasta e cada livro, um arquivo. Clique num livro para ver os detalhes, arraste-o para outra estante ou para o carrinho da Reserva, ou use o botão direito; use as setas para olhar o salão."></canvas>
+          <div class="library-empty" id="libraryEmpty" hidden>
+            <p>A Biblioteca ainda não tem estantes. Cada pasta que você vincular vira uma estante, e cada arquivo dela, um livro.</p>
+            <button class="btn btn-primary btn-sm" id="btnLibraryEmptyAdd" type="button"><svg class="ic"><use href="#i-plus"/></svg>Vincular uma pasta</button>
+          </div>
+          <div class="book-tip" id="bookTip" hidden></div>
+          <div class="book-card" id="bookCard" role="dialog" aria-labelledby="bookCardTitle" tabindex="-1" hidden>
+            <button class="icon-btn book-card-close" id="btnBookClose" type="button" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+            <h3 id="bookCardTitle"></h3>
+            <dl id="bookCardMeta"></dl>
+            <button class="btn btn-primary btn-sm" id="btnBookRead" type="button"><svg class="ic"><use href="#i-book"/></svg>Pedir para ela ler</button>
+            <div class="book-actions">
+              <button class="btn btn-secondary btn-sm" id="btnBookMove" type="button" aria-expanded="false" aria-controls="bookMoveList">Mover para…</button>
+              <button class="btn btn-secondary btn-sm" id="btnBookRename" type="button" aria-controls="bookRenameForm">Renomear</button>
+              <button class="btn btn-ghost btn-sm book-reserve" id="btnBookReserve" type="button">Mandar para a Reserva</button>
+            </div>
+            <div class="book-move-list" id="bookMoveList" role="group" aria-label="Escolha a estante" hidden></div>
+            <form class="book-rename" id="bookRenameForm" hidden>
+              <label class="sr-only" for="bookRenameInput">Novo nome do arquivo</label>
+              <input type="text" id="bookRenameInput" maxlength="255" autocomplete="off" spellcheck="false">
+              <button class="btn btn-primary btn-sm" type="submit">Renomear</button>
+            </form>
+          </div>
+          <div class="book-menu" id="bookMenu" role="menu" aria-label="Livro" hidden>
+            <button type="button" role="menuitem" data-act="rename">Renomear…</button>
+            <button type="button" role="menuitem" data-act="move">Mover para…</button>
+            <button type="button" role="menuitem" data-act="reserve">Mandar para a Reserva</button>
+            <button type="button" role="menuitem" data-act="read">Pedir para ela ler</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Vida própria: what she says on her own -->
+  <aside class="life-bubble" id="lifeBubble" data-category="" role="status" aria-live="polite" hidden>
+    <div class="life-bubble-head">
+      <span class="life-bubble-mark" id="lifeBubbleMark">V</span>
+      <strong id="lifeBubbleName">Victorique</strong>
+      <span class="life-bubble-tag" id="lifeBubbleTag"></span>
+      <button class="icon-btn" id="btnLifeClose" type="button" title="Fechar" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="life-bubble-text" id="lifeBubbleText"></p>
+    <div class="life-bubble-case" id="lifeBubbleCase" hidden>
+      <svg class="ic"><use href="#i-folder"/></svg><span>Novo Caso: <strong id="lifeBubbleCaseTitle"></strong></span>
+    </div>
+    <div class="life-bubble-actions">
+      <button class="btn btn-primary btn-sm" id="btnLifeAccept" type="button" hidden>Investigar</button>
+      <button class="btn btn-secondary btn-sm" id="btnLifeLater" type="button" hidden>Agora não</button>
+      <button class="btn btn-ghost btn-sm" id="btnLifeSilence" type="button" title="Ela fica calada por 2 horas">Silêncio</button>
+    </div>
+  </aside>
+
+  <!-- Settings -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal modal-settings" role="dialog" aria-labelledby="settingsTitle">
+      <aside class="settings-nav">
+        <h3 id="settingsTitle">Configurações</h3>
+        <button class="settings-tab active" data-section="general"><svg class="ic"><use href="#i-user"/></svg>Geral</button>
+        <button class="settings-tab" data-section="profiles"><svg class="ic"><use href="#i-sparkle"/></svg>Perfis da assistente</button>
+        <button class="settings-tab" data-section="model"><svg class="ic"><use href="#i-cpu"/></svg>Modelo e respostas</button>
+        <button class="settings-tab" data-section="appearance"><svg class="ic"><use href="#i-palette"/></svg>Aparência</button>
+        <button class="settings-tab" data-section="desk"><svg class="ic"><use href="#i-sparkle"/></svg>Na área de trabalho</button>
+        <button class="settings-tab" data-section="voice"><svg class="ic"><use href="#i-mic"/></svg>Voz</button>
+        <button class="settings-tab" data-section="life"><svg class="ic"><use href="#i-feather"/></svg>Vida própria</button>
+        <button class="settings-tab" data-section="data"><svg class="ic"><use href="#i-database"/></svg>Dados e backup</button>
+        <button class="settings-tab" data-section="about"><svg class="ic"><use href="#i-info"/></svg>Sobre e atalhos</button>
+      </aside>
+
+      <div class="settings-body">
+        <button class="icon-btn modal-close" data-close="settingsModal" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+
+        <!-- Geral -->
+        <section class="settings-section active" data-section="general">
+          <h2>Geral</h2>
+          <p class="section-lead">O que a assistente sabe sobre você. Vale para todos os perfis e modos.</p>
+          <div class="field">
+            <label for="prefUserName">Como devo chamar você?</label>
+            <input type="text" id="prefUserName" maxlength="60" placeholder="Seu nome ou apelido" data-pref="user_name">
+          </div>
+          <div class="field">
+            <label for="prefUserAbout">O que a assistente deve saber sobre você</label>
+            <textarea id="prefUserAbout" rows="5" maxlength="2000" data-pref="user_about" placeholder="Ex.: Sou estudante de engenharia, uso Windows, prefiro exemplos práticos e respostas com passos numerados."></textarea>
+            <small class="hint"><span id="aboutCount">0</span>/2000 · enviado junto com cada conversa</small>
+          </div>
+          <div class="field">
+            <label for="prefLanguage">Idioma das respostas</label>
+            <select id="prefLanguage" data-pref="response_language">
+              <option value="auto">Automático (o mesmo da sua mensagem)</option>
+              <option value="pt-BR">Português do Brasil</option>
+              <option value="en">Inglês</option>
+              <option value="es">Espanhol</option>
+            </select>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Enter envia a mensagem</strong><small>Desligado: Enter quebra linha e Ctrl+Enter envia.</small></div>
+            <input type="checkbox" class="switch" data-pref="enter_to_send">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Mostrar sugestões na tela inicial</strong><small>Atalhos de pergunta abaixo da caixa de mensagem.</small></div>
+            <input type="checkbox" class="switch" data-pref="show_suggestions">
+          </div>
+        </section>
+
+        <!-- Perfis -->
+        <section class="settings-section" data-section="profiles">
+          <h2>Perfis da assistente</h2>
+          <p class="section-lead">Cada perfil é uma personalidade completa. O perfil padrão abre em novas conversas; você troca de perfil pela caixa de mensagem.</p>
+          <div class="profiles-layout">
+            <div class="profile-list" id="profileList"></div>
+            <div class="profile-editor">
+              <input type="hidden" id="profileId">
+              <div class="field-row">
+                <div class="field field-avatar">
+                  <label for="profileAvatar">Avatar</label>
+                  <input type="text" id="profileAvatar" maxlength="4" placeholder="V">
+                </div>
+                <div class="field grow">
+                  <label for="settingName">Nome</label>
+                  <input type="text" id="settingName" maxlength="60">
+                </div>
+              </div>
+              <div class="field">
+                <label for="profileDescription">Descrição curta</label>
+                <input type="text" id="profileDescription" maxlength="200" placeholder="Aparece no seletor de perfis">
+              </div>
+              <div class="field">
+                <label for="settingInstructions">Instruções de personalidade</label>
+                <textarea id="settingInstructions" rows="8"></textarea>
+              </div>
+              <div class="field">
+                <label for="settingTone">Tom de voz</label>
+                <input type="text" id="settingTone" list="tonePresets" maxlength="60" placeholder="Ex.: sarcástica e brilhante">
+                <datalist id="tonePresets">
+                  <option value="prestativo e empático">
+                  <option value="técnico e preciso">
+                  <option value="direto e minimalista">
+                  <option value="didático e paciente">
+                  <option value="sarcástica e brilhante">
+                  <option value="caloroso e bem-humorado">
+                </datalist>
+              </div>
+              <div class="sliders-grid">
+                <div class="slider-group">
+                  <label for="sliderFormality">Formalidade <output id="valFormality">3</output></label>
+                  <input type="range" id="sliderFormality" min="1" max="5" value="3">
+                  <div class="slider-ends"><span>Informal</span><span>Muito formal</span></div>
+                </div>
+                <div class="slider-group">
+                  <label for="sliderObjectivity">Objetividade <output id="valObjectivity">4</output></label>
+                  <input type="range" id="sliderObjectivity" min="1" max="5" value="4">
+                  <div class="slider-ends"><span>Conversadora</span><span>Direta</span></div>
+                </div>
+                <div class="slider-group">
+                  <label for="sliderDetail">Detalhe <output id="valDetail">3</output></label>
+                  <input type="range" id="sliderDetail" min="1" max="5" value="3">
+                  <div class="slider-ends"><span>Conciso</span><span>Exaustivo</span></div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Emojis</label>
+                <div class="segmented" id="emojiLevel">
+                  <button type="button" data-value="1">Nenhum</button>
+                  <button type="button" data-value="2">Moderado</button>
+                  <button type="button" data-value="3">Frequente</button>
+                </div>
+              </div>
+              <div class="editor-actions">
+                <button class="btn btn-ghost danger" id="btnDeleteProfile"><svg class="ic"><use href="#i-trash"/></svg>Excluir</button>
+                <button class="btn btn-ghost" id="btnDuplicateProfile"><svg class="ic"><use href="#i-duplicate"/></svg>Duplicar</button>
+                <button class="btn btn-ghost" id="btnResetProfile" hidden title="Recarrega no editor os textos originais deste perfil. Nada muda até você salvar."><svg class="ic"><use href="#i-sparkle"/></svg>Restaurar original</button>
+                <span class="editor-primary">
+                  <button class="btn btn-secondary" id="btnMakeDefaultProfile"><svg class="ic"><use href="#i-star"/></svg>Tornar padrão</button>
+                  <button class="btn btn-primary" id="btnSavePersonality">Salvar perfil</button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modelo -->
+        <section class="settings-section" data-section="model">
+          <h2>Modelo e respostas</h2>
+          <p class="section-lead">Valores usados a partir da próxima mensagem.</p>
+          <div class="field">
+            <label for="settingModel">Modelo local (Ollama)</label>
+            <select id="settingModel"></select>
+            <small class="hint" id="modelHint"></small>
+          </div>
+          <div class="field">
+            <label for="prefClaudeModel">Modelo do Claude Code</label>
+            <input type="text" id="prefClaudeModel" data-pref="claude_code_model" list="claudeModels" placeholder="Padrão do Claude Code">
+            <datalist id="claudeModels">
+              <option value="opus"><option value="sonnet"><option value="haiku">
+            </datalist>
+            <small class="hint">Vazio usa o padrão da sua conta. Aceita aliases (opus, sonnet, haiku) ou um ID completo.</small>
+          </div>
+          <div class="field">
+            <label for="prefCodexModel">Modelo do Codex</label>
+            <input type="text" id="prefCodexModel" data-pref="codex_model" placeholder="Padrão do Codex">
+            <small class="hint">Vazio usa o modelo da conta. A conversa e o contexto são enviados à OpenAI. Comandos locais usam o modo somente leitura.</small>
+            <small class="hint" id="codexDiagnostic" role="status"></small>
+            <div class="editor-primary">
+              <button type="button" class="btn btn-secondary" id="btnCheckCodex">Verificar Codex</button>
+              <button type="button" class="btn btn-secondary" id="btnLoginCodex" hidden>Entrar no Codex</button>
+              <button type="button" class="btn btn-secondary" id="btnComponents" hidden>Instalar componentes</button>
+            </div>
+          </div>
+          <fieldset class="thought-settings">
+            <legend>API personalizada</legend>
+            <div class="field"><label for="providerUrl">URL da API compatível com Chat Completions</label>
+              <input id="providerUrl" type="url" placeholder="URL base do provedor, incluindo /v1 se aplicável" autocomplete="off"></div>
+            <div class="field-row">
+              <div class="field grow"><label for="providerModel">Identificador do modelo</label><input id="providerModel" type="text" autocomplete="off"></div>
+              <div class="field grow"><label for="providerKey">Chave de API</label><input id="providerKey" type="password" autocomplete="new-password"></div>
+            </div>
+            <div class="toggle-row"><label for="providerTools">Permitir chamadas de ferramentas</label><input class="switch" id="providerTools" type="checkbox" checked></div>
+            <div class="inline-actions">
+              <button id="providerSave" type="button" class="btn btn-primary">Salvar API</button>
+              <button id="providerClearKey" type="button" class="btn btn-secondary" hidden>Remover chave</button>
+            </div>
+            <small id="providerStatus" class="hint" role="status">Nesse modo, as mensagens são enviadas ao endereço configurado.</small>
+          </fieldset>
+          <div class="slider-group wide">
+            <label for="prefTemperature">Criatividade (temperatura) <output id="valTemperature">0.7</output></label>
+            <input type="range" id="prefTemperature" min="0" max="2" step="0.05" data-pref="temperature">
+            <div class="slider-ends"><span>Previsível</span><span>Criativa</span></div>
+          </div>
+          <div class="field-row">
+            <div class="field grow">
+              <label for="prefMaxContext">Tamanho do contexto (tokens)</label>
+              <input type="number" id="prefMaxContext" min="2048" max="65536" step="1024" data-pref="max_context_tokens">
+            </div>
+            <div class="field grow">
+              <label for="prefMaxTokens">Tamanho máximo da resposta (tokens)</label>
+              <input type="number" id="prefMaxTokens" min="256" max="16384" step="256" data-pref="max_output_tokens">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field grow">
+              <label for="prefMaxHistory">Mensagens recentes no contexto</label>
+              <input type="number" id="prefMaxHistory" min="2" max="100" data-pref="max_history_messages">
+            </div>
+            <div class="field grow">
+              <label for="prefResponseDetail">Extensão da resposta</label>
+              <select id="prefResponseDetail" data-pref="response_detail">
+                <option value="auto">Adaptar à pergunta</option>
+                <option value="short">Curta</option>
+                <option value="standard">Normal</option>
+                <option value="detailed">Detalhada</option>
+              </select>
+            </div>
+          </div>
+          <small class="hint">O limite inclui a mensagem atual. Nos modos locais, a Victorique compacta o histórico quando ele ocupa cerca de um sexto do contexto ou supera 2.304 tokens estimados. A conversa completa fica salva.</small>
+          <div class="toggle-row">
+            <div><strong>Escolha automática no Ollama local</strong><small>Escolhe entre modelos Qwen instalados conforme a tarefa, a memória disponível e os modelos carregados. Desative para fixar o modelo escolhido.</small></div>
+            <input type="checkbox" class="switch" data-pref="auto_local_model" aria-label="Escolha automática no Ollama local">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Revisão automática local</strong><small>Confere contas simples. Em análises complexas, o modelo local pode fazer uma revisão breve antes de mostrar a resposta.</small></div>
+            <input type="checkbox" class="switch" data-pref="auto_review" aria-label="Revisão automática local">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Consultar a biblioteca de documentos</strong><small>Consulta documentos quando você menciona a biblioteca, um arquivo ou uma pergunta ligada a um anexo.</small></div>
+            <input type="checkbox" class="switch" data-pref="enable_rag">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Pesquisa automática na web</strong><small>Envia perguntas factuais ao SearXNG deste computador, que consulta motores externos. Sem conexão local, a pesquisa fica indisponível.</small></div>
+            <input type="checkbox" class="switch" data-pref="auto_web">
+          </div>
+          <div class="toggle-row turbo-row">
+            <div>
+              <strong><svg class="ic ic-sm"><use href="#i-bolt"/></svg> Modo Turbo</strong>
+              <small>Ela escreve arquivos e usa a internet sem pedir aprovação a cada vez. Excluir arquivos e reorganizar pastas continuam pedindo. Vale para todos os modos.</small>
+            </div>
+            <input type="checkbox" class="switch" id="prefTurbo" aria-describedby="turboConfirm">
+          </div>
+          <div class="turbo-confirm" id="turboConfirm" hidden>
+            <p>Ligar o Modo Turbo? Ela vai criar e alterar arquivos nas pastas autorizadas e acessar a internet sem perguntar antes.</p>
+            <div class="turbo-confirm-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnTurboCancel">Cancelar</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnTurboConfirm">Ligar o Turbo</button>
+            </div>
+          </div>
+          <fieldset class="thought-settings">
+          <legend><svg class="ic ic-sm"><use href="#i-bulb"/></svg> Pensamento profundo</legend>
+          <div class="toggle-row">
+            <div><strong>Raciocínio do modelo</strong><small>Exibe o raciocínio que o motor disponibiliza dentro do painel.</small></div>
+            <input type="checkbox" class="switch" data-pref="show_reasoning">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Uso de ferramentas</strong><small>Mostra a atividade de ferramentas apenas dentro do painel.</small></div>
+            <input type="checkbox" class="switch" data-pref="show_tool_events">
+          </div>
+          </fieldset>
+        </section>
+
+        <!-- Aparência -->
+        <section class="settings-section" data-section="appearance">
+          <h2>Aparência</h2>
+          <p class="section-lead">As mudanças aparecem na hora.</p>
+          <div class="field">
+            <label>Foto da Victorique</label>
+            <div class="avatar-photo-row">
+              <span class="avatar-photo-preview" id="avatarPhotoPreview" role="img" aria-label="Foto atual da Victorique"></span>
+              <div class="avatar-photo-actions">
+                <div class="avatar-photo-buttons">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnAvatarPhotoUpload">Enviar foto…</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnAvatarPhotoReset" disabled>Restaurar padrão</button>
+                </div>
+                <small><span id="avatarPhotoSource">Foto padrão.</span> PNG, JPG ou WEBP, até 5 MB. A imagem é recortada em quadrado.</small>
+              </div>
+              <input type="file" id="avatarPhotoInput" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+            </div>
+          </div>
+          <div class="field">
+            <label>Tema</label>
+            <div class="segmented" data-pref-group="theme">
+              <button type="button" data-value="light">Claro</button>
+              <button type="button" data-value="dark">Escuro</button>
+              <button type="button" data-value="system">Sistema</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Cor de destaque</label>
+            <div class="swatches" data-pref-group="accent">
+              <button type="button" data-value="terracota" title="Terracota" style="--sw:#d97757"></button>
+              <button type="button" data-value="ambar" title="Âmbar" style="--sw:#d4a23f"></button>
+              <button type="button" data-value="verde" title="Verde" style="--sw:#4f9f78"></button>
+              <button type="button" data-value="azul" title="Azul" style="--sw:#5b8def"></button>
+              <button type="button" data-value="violeta" title="Violeta" style="--sw:#9a7cf0"></button>
+              <button type="button" data-value="rosa" title="Rosa" style="--sw:#df6f99"></button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Tamanho do texto</label>
+            <div class="segmented" data-pref-group="font_size">
+              <button type="button" data-value="small">Pequeno</button>
+              <button type="button" data-value="medium">Médio</button>
+              <button type="button" data-value="large">Grande</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Largura da conversa</label>
+            <div class="segmented" data-pref-group="chat_width">
+              <button type="button" data-value="narrow">Estreita</button>
+              <button type="button" data-value="normal">Normal</button>
+              <button type="button" data-value="wide">Larga</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Fonte das respostas</label>
+            <div class="segmented" data-pref-group="response_font">
+              <button type="button" data-value="sans">Sem serifa</button>
+              <button type="button" data-value="serif">Serifada</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Na área de trabalho -->
+        <section class="settings-section" data-section="desk">
+          <h2>Na área de trabalho</h2>
+          <p class="section-lead">A Victorique em miniatura anda sobre a barra de tarefas e por cima das janelas abertas, lê, toma chá, cochila e fala pelo balão. Arraste-a pela mão, dê dois cliques para abrir a conversa e use o botão direito para o menu dela.</p>
+          <div class="status-card" id="mascotStatus">Verificando…</div>
+          <div class="toggle-row">
+            <div><strong>Mostrar a Victorique na área de trabalho</strong><small>Só no aplicativo de desktop (no navegador ela fica de fora).</small></div>
+            <input type="checkbox" class="switch" data-pref="mascot_enabled">
+          </div>
+          <div class="field">
+            <label for="prefMascotSize">Tamanho (altura em pixels)</label>
+            <input type="number" id="prefMascotSize" data-pref="mascot_size" min="90" max="240" step="2">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Passear</strong><small>Desligado, ela fica onde você a deixar (ainda lê, toma chá e cochila).</small></div>
+            <input type="checkbox" class="switch" data-pref="mascot_walk">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Subir nas janelas abertas</strong><small>Ela escala a lateral de uma janela, pula para outras, senta na barra de título e acompanha a janela quando você a arrasta. Janelas maximizadas ficam de fora, exceto o Spotify.</small></div>
+            <input type="checkbox" class="switch" data-pref="mascot_climb">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Andar pelo Spotify</strong><small>No Spotify, mesmo maximizado, ela anda sobre a barra do player e os painéis. Com a ponte do Spicetify, também sobre abas, capas e faixas. Depende da opção acima.</small></div>
+            <input type="checkbox" class="switch" data-pref="spotify_enabled">
+          </div>
+          <div class="status-card" id="spotifyStatus">Verificando o Spotify…</div>
+          <div class="inline-actions">
+            <button class="btn btn-secondary" id="btnSpicetify" type="button">Instalar a ponte do Spicetify</button>
+            <button class="btn btn-secondary" id="btnSpicetifyRemove" type="button" hidden>Remover a ponte</button>
+          </div>
+          <p class="hint">Precisa do Spicetify (spicetify.app). A ponte é uma extensão pequena que conta ao app, só neste computador, onde ficam as abas e capas e qual música toca, e deixa você pedir músicas nos chats («toca…», «pausa», «próxima», «volume 30»). O Spotify reinicia ao instalar ou remover. Sem a ponte, ela anda na barra do player e lê a música pelos controles de mídia do sistema.</p>
+          <div class="field">
+            <label for="prefIdle">Ela adormece depois de (minutos sem interação)</label>
+            <input type="number" id="prefIdle" data-pref="idle_minutes" min="1" max="120">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Avisar respostas no balão</strong><small>Se a janela da conversa não estiver na frente, ela mostra o começo da resposta.</small></div>
+            <input type="checkbox" class="switch" data-pref="mascot_replies">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Sumir em tela cheia</strong><small>Jogos, vídeos e apresentações em tela cheia ficam livres.</small></div>
+            <input type="checkbox" class="switch" data-pref="mascot_hide_fullscreen">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Fechar a janela só esconde a conversa</strong><small>Ela continua na área de trabalho. Para sair de vez, use «Encerrar o assistente» no menu dela.</small></div>
+            <input type="checkbox" class="switch" data-pref="mascot_keep_on_close">
+          </div>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnMascotHome">Trazer para perto do relógio</button>
+          </div>
+        </section>
+
+        <!-- Voz -->
+        <section class="settings-section" data-section="voice">
+          <header class="voice-hero">
+            <div class="voice-hero-top">
+              <span class="voice-mark"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>
+              <div>
+                <h2>Voz e reconhecimento</h2>
+                <p>Escolha como a Victorique fala e como ela recebe seu ditado.</p>
+              </div>
+              <span class="voice-local">Áudio local</span>
+            </div>
+            <div class="voice-summary" aria-live="polite">
+              <div><span>Síntese</span><strong id="voiceStatus">Verificando…</strong></div>
+              <div><span>Reconhecimento</span><strong id="voiceRecognitionStatus">Verificando…</strong></div>
+              <div><span>OmniVoice</span><strong id="voiceOmniStatus">Verificando…</strong></div>
+            </div>
+          </header>
+          <div class="voice-tabs" role="tablist" aria-label="Configurações de voz">
+            <button type="button" id="voiceTabSpeak" role="tab" aria-controls="voicePanelSpeak" aria-selected="true">Síntese</button>
+            <button type="button" id="voiceTabMic" role="tab" aria-controls="voicePanelMic" aria-selected="false" tabindex="-1">Reconhecimento</button>
+            <button type="button" id="voiceTabInstall" role="tab" aria-controls="voicePanelInstall" aria-selected="false" tabindex="-1">Instalação</button>
+            <button type="button" id="voiceTabAdvanced" role="tab" aria-controls="voicePanelAdvanced" aria-selected="false" tabindex="-1">Avançado</button>
+          </div>
+          <div id="voicePanelSpeak" role="tabpanel" aria-labelledby="voiceTabSpeak" class="voice-grid">
+            <section class="voice-card" aria-labelledby="voicePlaybackHeading">
+              <h3 id="voicePlaybackHeading">Reprodução</h3>
+              <div class="toggle-row"><div><strong>Ativar síntese de voz</strong><small>Exige um perfil compatível e confirmação explícita.</small></div><input type="checkbox" class="switch" id="voiceEnabled"></div>
+          <div class="toggle-row"><div><strong>Reprodução automática</strong><small>Lê as respostas concluídas quando a voz estiver ativa.</small></div><input type="checkbox" class="switch" id="voiceAutoPlay" checked></div>
+          <label for="voiceConversationLanguage">Idioma da conversa</label>
+          <select id="voiceConversationLanguage"><option value="pt">Português brasileiro</option><option value="ja">Japonês</option></select>
+          <label for="voiceSpeechLanguage">Idioma da voz</label>
+          <select id="voiceSpeechLanguage"><option value="pt">Português</option><option value="ja">Japonês</option></select>
+          <label for="voiceVolume" class="voice-volume-label">Volume <output id="voiceVolumeValue" for="voiceVolume">100%</output></label>
+          <input type="range" id="voiceVolume" min="0" max="1" step="0.05" value="1">
+          <label for="voiceOutput">Dispositivo de saída</label>
+          <select id="voiceOutput"><option value="">Padrão do sistema</option></select>
+          <div class="toggle-row"><div><strong>Interromper fala ao receber nova mensagem</strong></div><input type="checkbox" class="switch" id="voiceInterrupt" checked></div>
+          <div class="toggle-row"><div><strong>Comentários espontâneos em voz alta</strong><small>Desativados por padrão; requerem síntese ativa.</small></div><input type="checkbox" class="switch" id="voiceSpontaneous"></div>
+              <div class="inline-actions" id="voicePlaybackControls">
+            <button type="button" class="btn btn-secondary btn-sm" data-voice-action="pause">Pausar</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-voice-action="resume">Continuar</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-voice-action="stop">Interromper fala</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-voice-action="replay">Repetir</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-voice-action="clear">Limpar fila de reprodução</button>
+          </div>
+            </section>
+            <section class="voice-card voice-lab" aria-labelledby="voiceLabHeading">
+              <h3 id="voiceLabHeading">Laboratório de voz</h3>
+              <label for="vicVoiceText">Texto da prévia</label>
+          <textarea id="vicVoiceText" maxlength="1200">Ora, era uma dedução bastante simples.</textarea>
+              <div class="inline-actions">
+                <button class="btn btn-primary btn-sm" id="voiceOmniPreview" type="button" disabled>Testar OmniVoice</button>
+                <button class="btn btn-secondary btn-sm" id="voiceUseOmni" type="button" disabled>Selecionar OmniVoice</button>
+                <button class="btn btn-secondary btn-sm" id="voiceGoInstall" type="button" hidden>Instalar OmniVoice</button>
+              </div>
+              <audio id="voiceOmniAudio" controls preload="none" hidden></audio>
+              <small id="vicVoiceMessage" role="status"></small>
+          <label for="vicVoiceLang">Idioma</label>
+          <select id="vicVoiceLang"><option value="pt">Português</option><option value="ja">Japonês</option></select>
+          <label for="vicVoiceEmotion">Emoção</label>
+          <select id="vicVoiceEmotion"><option>normal</option><option>brava</option><option>depois de acordar</option><option>empolgação</option><option>explicação</option><option>leve desprezo</option><option>medo</option><option>risadas</option><option>séria</option><option>tédio</option></select>
+              <div class="inline-actions">
+                <button id="vicVoiceGenerate" type="button" class="btn btn-secondary btn-sm" disabled>Ouvir voz selecionada</button>
+                <button id="vicVoiceTranslate" type="button" class="btn btn-secondary btn-sm">Traduzir para japonês</button>
+              </div>
+          <audio controls preload="none" hidden id="vicVoicePlayer"></audio>
+            </section>
+            <section class="voice-card voice-wide" aria-labelledby="voiceMotorHeading">
+              <h3 id="voiceMotorHeading">Motor e perfis</h3>
+              <label for="voiceRouting">Provedor de voz</label>
+          <select id="voiceRouting"><option value="piper">Piper · português local</option><option value="auto">Automático</option><option value="omnivoice">OmniVoice</option><option value="chatterbox">Chatterbox</option><option value="disabled">Desativado</option></select>
+          <div class="status-card" id="voiceActiveProvider">Provedor ativo: nenhum</div>
+          <div id="voiceOmniControls">
+            <label for="voiceQuant">Modelo vocal / Quantização</label>
+            <select id="voiceQuant"><option value="Q8_0">OmniVoice Q8_0</option><option value="Q4_K_M">OmniVoice Q4_K_M (econômico)</option></select>
+            <label for="voiceRefinement">Refinamento da voz</label>
+            <select id="voiceRefinement"><option value="4">4 — Rápido</option><option value="8" selected>8 — Equilibrado</option><option value="16">16 — Alta qualidade</option><option value="32">32 — Refinamento máximo</option></select>
+            <small class="hint">Presets experimentais, não garantias de qualidade. Valem para os próximos trabalhos OmniVoice.</small>
+          </div>
+          <div id="voiceChatterControls" hidden>
+            <p class="hint">Modelo vocal: Chatterbox Multilingual V2. Não oferece refinamento nem quantização GGUF.</p>
+            <label for="voiceExpressiveness">Expressividade (Chatterbox; vazio = preset)</label>
+            <input type="number" id="voiceExpressiveness" min="0" max="2" step=".05" placeholder="Automático">
+            <label for="voiceCFG">Peso CFG (Chatterbox; vazio = preset)</label>
+            <input type="number" id="voiceCFG" min="0" max="1" step=".05" placeholder="Automático">
+          </div>
+          <label for="voiceIdentity">Voz selecionada</label>
+          <select id="voiceIdentity"><option value="">Escolher depois</option></select>
+          <label for="voiceFallbackIdentity">Voz secundária (Chatterbox)</label>
+          <select id="voiceFallbackIdentity"><option value="">Escolher depois</option></select>
+          <div class="inline-actions"><button type="button" class="btn btn-secondary btn-sm" id="voiceConfigurePrimary">Criar perfil de voz</button><button type="button" class="btn btn-secondary btn-sm" id="voiceConfigureSecondary">Criar perfil Chatterbox</button></div>
+          <label for="voiceIntensity">Intensidade emocional</label>
+          <input type="range" id="voiceIntensity" min="0" max="1" step="0.05" value="1">
+          <details class="voice-profile-editor" id="voiceProfileEditor">
+            <summary>Editor de perfil de voz</summary>
+            <div class="voice-profile-fields">
+            <fieldset><legend>Identidade</legend>
+            <label for="voiceProfileName">Nome do perfil</label>
+            <input id="voiceProfileName" type="text" maxlength="100">
+            <label for="voiceProfileProvider">Motor</label>
+            <select id="voiceProfileProvider"><option value="omnivoice">OmniVoice</option><option value="chatterbox">Chatterbox</option></select>
+            <label for="voiceProfileModel">Modelo</label>
+            <select id="voiceProfileModel"></select>
+            <div class="inline-actions"><label><input id="voiceProfilePT" type="checkbox" checked> Português</label><label><input id="voiceProfileJA" type="checkbox" checked> Japonês</label></div>
+            <label for="voiceProfileMode">Identidade</label>
+            <select id="voiceProfileMode"><option value="reference">Referência autorizada</option><option value="design">Design experimental (OmniVoice)</option></select>
+            </fieldset>
+            <fieldset id="voiceProfileSample"><legend>Amostra e transcrição</legend>
+            <label for="voiceProfileSource">Caminho da amostra vocal (WAV, MP3 ou FLAC)</label>
+            <input id="voiceProfileSource" type="text" placeholder="C:\…\referencia.wav">
+            <label for="voiceProfileImported">Amostras já importadas</label>
+            <select id="voiceProfileImported"><option value="">Selecione uma amostra</option></select>
+            <label for="voiceProfileReference">Nome da referência WAV privada</label>
+            <input id="voiceProfileReference" type="text">
+            <label for="voiceProfileTranscript">Transcrição da amostra</label>
+            <textarea id="voiceProfileTranscript" maxlength="4000" placeholder="Preenchida pelo Whisper ao importar. Revise antes de salvar."></textarea>
+            <details class="voice-profile-advanced" id="voiceProfileEncodedFields"><summary>Referência codificada (RVQ)</summary>
+            <label for="voiceProfileEncoded">Nome de referência RVQ (opcional, OmniVoice)</label>
+            <input id="voiceProfileEncoded" type="text">
+            <label for="voiceProfileCodec">Codec utilizado para criar o RVQ</label>
+            <select id="voiceProfileCodec"><option value="">Escolher se houver RVQ</option><option value="omnivoice-tokenizer-F32.gguf">F32 (instalado)</option></select>
+            </details>
+            <label><input id="voiceProfileAuthorized" type="checkbox"> Tenho autorização para usar esta referência.</label>
+            <div class="inline-actions">
+              <button type="button" id="voiceProfilePrepare" class="btn btn-secondary btn-sm">Validar caminho</button>
+              <button type="button" id="voiceProfileImport" class="btn btn-primary btn-sm">Importar e transcrever</button>
+              <button type="button" id="voiceProfileTranscribe" class="btn btn-secondary btn-sm">Transcrever referência</button>
+            </div>
+            </fieldset>
+            <fieldset><legend>Síntese</legend>
+            <label for="voiceProfileStyle">Atributos de design OmniVoice (opcionais)</label>
+            <input id="voiceProfileStyle" type="text" placeholder="female, young adult, moderate pitch">
+            <div class="field-row" id="voiceProfileChatter">
+              <div class="field"><label for="voiceProfileExaggeration">Expressividade (Chatterbox)</label><input id="voiceProfileExaggeration" type="number" min="0" max="2" step=".05" value=".50"></div>
+              <div class="field"><label for="voiceProfileCFG">Peso CFG (Chatterbox)</label><input id="voiceProfileCFG" type="number" min="0" max="1" step=".05" value=".50"></div>
+            </div>
+            <div class="field-row" id="voiceProfileOmni">
+              <div class="field"><label for="voiceProfileSeed">Semente (OmniVoice)</label><input id="voiceProfileSeed" type="number" min="0" max="2147483647" value="42"></div>
+              <div class="field"><label for="voiceProfileSteps">Refinamento (OmniVoice)</label><select id="voiceProfileSteps"><option value="4">4 — Rápido</option><option value="8" selected>8 — Equilibrado</option><option value="16">16 — Alta qualidade</option><option value="32">32 — Refinamento máximo</option></select></div>
+            </div>
+            <details class="voice-profile-advanced"><summary>Presets por emoção</summary>
+            <label for="voiceProfilePresets">Configuração JSON (opcional)</label>
+            <textarea id="voiceProfilePresets" placeholder="{}"></textarea>
+            </details>
+            </fieldset>
+            <div class="voice-profile-footer">
+            <small id="voiceProfileMessage" role="status">A importação só ocorre por ação explícita e com a síntese desativada.</small>
+            <button type="button" class="btn btn-primary" id="voiceProfileSave">Salvar perfil</button>
+            </div></div>
+          </details>
+          <details class="voice-profile-editor" id="voiceSavedProfiles">
+            <summary>Perfis salvos</summary>
+            <ul id="voiceSavedProfilesList" class="voice-saved-profiles"></ul>
+            <p id="voiceSavedProfilesStatus" role="status"></p>
+          </details>
+
+          <div class="toggle-row"><div><strong>Permitir substituição automática</strong><small>Somente no modo automático, com voz secundária compatível e autorizada.</small></div><input type="checkbox" class="switch" id="voiceFallback"></div>
+            </section>
+          </div>
+          <div id="voicePanelMic" role="tabpanel" aria-labelledby="voiceTabMic" class="voice-grid" hidden>
+            <section class="voice-card" aria-labelledby="voiceInputHeading">
+              <h3 id="voiceInputHeading">Entrada de áudio</h3>
+              <div class="toggle-row"><div><strong>Ativar microfone</strong><small>Somente gravação iniciada por você; sem escuta contínua.</small></div><input type="checkbox" class="switch" id="voiceMicEnabled" checked></div>
+          <label for="voiceMic">Dispositivo de entrada</label>
+          <select id="voiceMic"><option value="">Padrão do sistema</option></select>
+          <label for="voiceWhisperModel">Modelo de reconhecimento local</label>
+          <select id="voiceWhisperModel"><option value="configured">Modelo configurado</option></select>
+          <label for="voiceRecognitionLanguage">Idioma de reconhecimento</label>
+          <select id="voiceRecognitionLanguage"><option value="pt">Português brasileiro</option><option value="ja">Japonês</option><option value="auto">Detectar idioma automaticamente</option></select>
+          <div class="toggle-row"><div><strong>Pressionar para falar</strong><small>Segure para gravar e solte para transcrever. Desativado: clique para iniciar e parar.</small></div><input type="checkbox" class="switch" id="voicePushToTalk" checked></div>
+          <div class="toggle-row"><div><strong>Enviar transcrição automaticamente</strong></div><input type="checkbox" class="switch" id="voiceAutoSubmit"></div>
+          <div class="toggle-row"><div><strong>Guardar gravações</strong><small>Por padrão, gravações são descartadas após o ditado.</small></div><input type="checkbox" class="switch" id="voiceRetain"></div>
+            </section>
+            <section class="voice-card voice-lab" aria-labelledby="voiceTestHeading">
+              <h3 id="voiceTestHeading">Teste de reconhecimento</h3>
+              <p>Grave uma frase ou envie um arquivo de áudio de até 16 MiB e 60 segundos.</p>
+              <div class="inline-actions"><button type="button" class="btn btn-primary btn-sm" id="voiceTestRecognition">Gravar teste</button><button type="button" class="btn btn-secondary btn-sm" id="voiceTestCancel" hidden>Cancelar</button></div>
+              <label for="voiceTestFile">Arquivo de áudio</label>
+              <input type="file" id="voiceTestFile" accept=".wav,.mp3,.ogg,.webm,.m4a,.flac,.aac,.mp4">
+              <button type="button" class="btn btn-secondary btn-sm" id="voiceTestUpload" disabled>Transcrever arquivo</button>
+              <div class="voice-result" id="voiceTestResult" role="status">A transcrição aparece aqui.</div>
+            </section>
+          </div>
+          <div id="voicePanelInstall" role="tabpanel" aria-labelledby="voiceTabInstall" class="voice-grid" hidden>
+            <section class="voice-card voice-wide">
+              <div class="voice-card-heading">
+                <div><h3>Componentes locais</h3><p>Instale os motores e modelos usados pela Victorique.</p></div>
+                <div class="voice-install-actions">
+                  <button type="button" id="voiceInstallEssentials" class="btn btn-primary btn-sm" hidden>Instalar essenciais</button>
+                  <button type="button" id="voiceCheckDependencies" class="btn btn-secondary btn-sm">Verificar</button>
+                </div>
+              </div>
+              <div id="voiceInstallProgress" class="voice-progress" hidden>
+                <strong id="voiceInstallMessage" role="status"></strong>
+                <progress id="voiceInstallBar" max="100"></progress>
+                <span id="voiceInstallBytes"></span>
+              </div>
+              <div id="voiceInstallComponents" class="voice-components"></div>
+            </section>
+            <details class="voice-card voice-wide"><summary>Diagnóstico dos componentes</summary>
+              <div id="voiceDependencies">Verificando componentes…</div>
+            </details>
+            <details class="status-card" id="voicePaths"><summary>Localizar modelos e componentes</summary>
+            <label for="voiceOmniRuntime">Pasta dos executáveis OmniVoice</label><input id="voiceOmniRuntime" type="text">
+            <label for="voiceOmniModels">Pasta dos pesos OmniVoice</label><input id="voiceOmniModels" type="text">
+            <label for="voiceOmniCodec">Arquivo codec/tokenizer GGUF</label><input id="voiceOmniCodec" type="text">
+            <label for="voiceChatterPython">Python do ambiente Chatterbox</label><input id="voiceChatterPython" type="text">
+            <label for="voiceChatterModels">Pasta dos pesos Chatterbox</label><input id="voiceChatterModels" type="text">
+            <label for="voiceWhisperPath">Pasta do modelo Whisper</label><input id="voiceWhisperPath" type="text">
+            <button type="button" id="voiceApplyPaths">Salvar caminhos locais</button>
+          </details>
+          </div>
+          <div id="voicePanelAdvanced" role="tabpanel" aria-labelledby="voiceTabAdvanced" class="voice-grid" hidden>
+            <section class="voice-card voice-wide">
+              <h3>Desempenho e processamento</h3>
+              <label for="voiceOmniDevice">Dispositivo de processamento (OmniVoice)</label>
+          <select id="voiceOmniDevice"><option value="Auto">Automático · GPU quando disponível</option><option value="CPU">CPU</option><option value="Vulkan0">GPU · Vulkan0</option><option value="Vulkan1">GPU · Vulkan1</option></select>
+          <label for="voiceChatterDevice">Dispositivo de processamento (Chatterbox)</label>
+          <select id="voiceChatterDevice"><option value="cpu">CPU (instalado)</option><option value="auto">Automático</option><option value="cuda" disabled>CUDA (requer PyTorch com CUDA)</option></select>
+          <div class="toggle-row"><div><strong>Modo econômico</strong><small>Seleciona os pesos Q4_K_M; pode exigir download separado.</small></div><input type="checkbox" class="switch" id="voiceEconomy"></div>
+          <div class="toggle-row"><div><strong>Descarregar outros modelos de áudio inativos</strong><small>O OmniVoice permanece carregado durante o uso da voz. Outros motores podem ser descarregados após 60 segundos.</small></div><input type="checkbox" class="switch" id="voiceIdleUnload" checked></div>
+          <label for="voiceTimeout">Limite de síntese em segundos</label><input type="number" id="voiceTimeout" min="5" max="300" value="120">
+          <div class="status-card" id="voicePerformance">RAM, VRAM e tempos de geração: aguardando medições.</div>
+          <div class="toggle-row"><div><strong>Reutilizar prévias de voz</strong><small>Guarda localmente prévias reproduzíveis para acelerar testes repetidos.</small></div><input type="checkbox" class="switch" id="voiceCachePreviews"></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="voiceClearCache">Limpar cache de voz</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="voiceSimulate">Simular fila de reprodução</button>
+              <small id="voiceSimulateResult" role="status"></small>
+            </section>
+          </div>
+        </section>
+
+        <!-- Vida própria -->
+        <section class="settings-section" data-section="life">
+          <h2>Vida própria</h2>
+          <p class="section-lead">Ela puxa assunto sozinha, de vez em quando: entediada, propõe um mistério; nos momentos certos, solta um comentário curto. Nunca lê o conteúdo dos seus arquivos, só nomes e contagens.</p>
+          <div class="status-card" id="lifeStatus">Verificando…</div>
+          <div class="toggle-row">
+            <div><strong>Não perturbar</strong><small>Ela não puxa assunto nenhum até você desligar. Também fica no retrato, no ícone de lua.</small></div>
+            <input type="checkbox" class="switch" data-pref="life_dnd">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Tédio</strong><small>Depois de um tempo sem você falar com ela (e com você no computador), ela propõe um enigma ou uma investigação. Se aceitar, vira um Caso.</small></div>
+            <input type="checkbox" class="switch" data-pref="life_boredom">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="prefBoredomMin">Tédio a partir de (min)</label>
+              <input type="number" id="prefBoredomMin" data-pref="life_boredom_min" min="5" max="240">
+            </div>
+            <div class="field">
+              <label for="prefBoredomMax">até (min)</label>
+              <input type="number" id="prefBoredomMax" data-pref="life_boredom_max" min="5" max="240">
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Comentários avulsos</strong><small>Hora tardia, pasta bagunçada, organização concluída e retorno depois de muito tempo fora.</small></div>
+            <input type="checkbox" class="switch" data-pref="life_comments">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Comentar as músicas do Spotify</strong><small>Depois de uns 20 segundos de uma faixa nova, o modelo decide se vale comentar. Requer comentários avulsos e geração com o modelo.</small></div>
+            <input type="checkbox" class="switch" data-pref="spotify_comments">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="prefLifeMax">Máximo de falas por hora</label>
+              <input type="number" id="prefLifeMax" data-pref="life_max_per_hour" min="1" max="10">
+            </div>
+            <div class="field">
+              <label for="prefLifeGap">Intervalo mínimo entre falas (min)</label>
+              <input type="number" id="prefLifeGap" data-pref="life_min_gap" min="1" max="240">
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Variar as falas com o modelo</strong><small>O modelo escreve falas novas. Se falhar, o Spotify fica em silêncio e os outros tipos podem usar o banco de falas. No modo Claude Code, cada fala consome um pouco da sua cota.</small></div>
+            <input type="checkbox" class="switch" data-pref="life_generate">
+          </div>
+          <div class="toggle-row">
+            <div><strong>Falar em voz alta</strong><small>Lê as falas espontâneas com a voz do app.</small></div>
+            <input type="checkbox" class="switch" id="lifeVoiceMirror" disabled title="Configure em Voz e reconhecimento">
+          </div>
+          <div class="field">
+            <label for="prefQuietApps">Apps em que ela fica calada (quando estão na frente)</label>
+            <input type="text" id="prefQuietApps" data-pref="life_quiet_apps" maxlength="600" placeholder="zoom.exe, jogo.exe">
+            <span class="hint">Nomes de executável separados por vírgula. Qualquer app em tela cheia (vídeo, jogo, apresentação) já a silencia sozinho.</span>
+          </div>
+          <div class="field">
+            <label for="lifeTestCategory">Testar uma fala agora</label>
+            <div class="inline-actions">
+              <select id="lifeTestCategory">
+                <option value="tedio">Tédio (propõe um Caso)</option>
+                <option value="tarde">Hora tardia</option>
+                <option value="bagunca">Pasta bagunçada</option>
+                <option value="organizado">Organização concluída</option>
+                <option value="retorno">Retorno após ausência</option>
+                <option value="musica">Música no Spotify</option>
+              </select>
+              <button class="btn btn-secondary" id="btnLifeTest" type="button">Testar</button>
+            </div>
+            <span class="hint">O teste ignora os limites e não conta para eles.</span>
+          </div>
+          <p class="hint" id="lifeLinesHint"></p>
+        </section>
+
+        <!-- Dados -->
+        <section class="settings-section" data-section="data">
+          <h2>Dados e backup</h2>
+          <p class="section-lead">Cópias consistentes do banco ficam em <code>data/backups</code>. Restaurar substitui os dados atuais e cria um backup de segurança antes.</p>
+          <div class="backup-actions">
+            <button class="btn btn-secondary" id="btnCreateBackup"><svg class="ic"><use href="#i-plus"/></svg>Criar backup agora</button>
+            <span class="hint" id="backupStatus"></span>
+          </div>
+          <div id="backupList" class="backup-list"></div>
+        </section>
+
+        <!-- Sobre -->
+        <section class="settings-section" data-section="about">
+          <h2>Sobre e atalhos</h2>
+          <div class="status-card" id="runtimeInfo">—</div>
+          <h4>Atalhos de teclado</h4>
+          <dl class="shortcuts">
+            <dt><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>O</kbd></dt><dd>Nova conversa</dd>
+            <dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Buscar conversas</dd>
+            <dt><kbd>Ctrl</kbd> <kbd>B</kbd></dt><dd>Mostrar ou esconder a barra lateral</dd>
+            <dt><kbd>Ctrl</kbd> <kbd>,</kbd></dt><dd>Abrir configurações</dd>
+            <dt><kbd>Shift</kbd> <kbd>Enter</kbd></dt><dd>Quebra de linha na mensagem</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Fechar janelas e menus</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Modal -->
+  <div class="lightbox" id="imageLightbox" hidden role="dialog" aria-label="Imagem anexada">
+    <img id="lightboxImg" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <button type="button" class="icon-btn lightbox-close" id="btnCloseLightbox" title="Fechar" aria-label="Fechar">
+      <svg class="ic"><use href="#i-x"/></svg>
+    </button>
+  </div>
+
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="projectModalTitle">Novo caso</h3>
+        <button class="icon-btn" data-close="projectModal" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="projectId">
+        <div class="field">
+          <label for="projectName">Nome do caso</label>
+          <input type="text" id="projectName" maxlength="120" placeholder="Ex.: Finanças pessoais">
+        </div>
+        <div class="field">
+          <label for="projectDescription">Descrição</label>
+          <textarea id="projectDescription" rows="2" placeholder="O mistério a resolver"></textarea>
+        </div>
+        <div class="field">
+          <label for="projectInstructions">Dossiê (instruções do caso)</label>
+          <textarea id="projectInstructions" rows="4" placeholder="Como a assistente deve agir neste caso"></textarea>
+        </div>
+        <p class="hint">Cada caso tem conversas (autos), memórias e documentos (provas) separados. Arquivar guarda tudo; excluir remove as memórias e os documentos dele.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="projectModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveProject">Salvar caso</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Memory Modal -->
+  <div class="modal-backdrop" id="memoryModal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="memoryModalTitle">Nova memória</h3>
+        <button class="icon-btn" data-close="memoryModal" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="memoryId">
+        <div class="field">
+          <label for="memoryCategory">Categoria</label>
+          <select id="memoryCategory">
+            <option value="preference">Preferência</option>
+            <option value="fact">Fato</option>
+            <option value="decision">Decisão</option>
+            <option value="project">Caso</option>
+            <option value="instruction">Instrução</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="memoryContent">Conteúdo</label>
+          <textarea id="memoryContent" rows="4" maxlength="4000" placeholder="Ex.: Prefiro respostas curtas em português."></textarea>
+          <small class="hint">Memórias só são salvas quando você as cria aqui.</small>
+        </div>
+        <div class="field">
+          <label for="memoryProject">Escopo</label>
+          <select id="memoryProject">
+            <option value="">Global (todos os casos)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="memoryModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveMemory">Salvar memória</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Library Modal -->
+  <div class="modal-backdrop" id="libraryModal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Biblioteca de documentos</h3>
+        <button class="icon-btn" data-close="libraryModal" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">As respostas citam documento e página quando encontram evidência. PDFs digitalizados precisam de OCR (Tesseract) para ter texto.</p>
+        <div class="backup-actions">
+          <button class="btn btn-primary btn-sm" id="btnModalUploadDoc"><svg class="ic"><use href="#i-plus"/></svg>Importar PDF, TXT ou MD</button>
+        </div>
+        <div id="libraryModalList" class="documents-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="libraryModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/ui/vendor/katex/katex.min.js"></script>
+  <script src="/ui/js/markdown.js"></script>
+  <script src="/ui/js/thought.js"></script>
+  <script src="/ui/js/chat_metrics.js"></script>
+  <script src="/ui/js/research.js"></script>
+  <script src="/ui/js/app.js"></script>
+  <script src="/ui/js/library.js"></script>
+</body>
+</html>

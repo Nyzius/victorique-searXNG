@@ -1,0 +1,4 @@
+-r desktop/requirements-linux.txt
+requests>=2.32,<3
+sentencepiece>=0.2
+onnxruntime>=1.20

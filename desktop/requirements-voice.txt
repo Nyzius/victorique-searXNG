@@ -1,0 +1,4 @@
+# Optional offline Portuguese speech pack
+piper-tts>=1.9,<2
+vosk>=0.3.45,<0.4
+PyAudio>=0.2.14

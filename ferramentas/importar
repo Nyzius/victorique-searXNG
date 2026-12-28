@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Extração exclusiva em instalação nova. Não substitui dados do usuário.
+set -euo pipefail
+umask 077
+raiz="$(cd "$(dirname "$0")/.." && pwd)"
+partes="$(realpath "${1:?Indique a pasta das partes e do SHA256SUMS}")"
+cd "$raiz"
+if [[ -e INDICES.sha256 ]] || find busca -type f \( -name '*.sqlite3' -o -name '*.db' \) -print -quit |grep -q .; then
+    echo 'Há bancos no destino. Use um clone limpo e mantenha os serviços parados.' >&2
+    exit 1
+fi
+tmp="$(mktemp -d "$raiz/.importacao.XXXXXXXX")"
+trap 'rm -rf -- "$tmp"' EXIT
+(
+    cd "$partes"
+    sha256sum --check "$raiz/diagnosticos/SHA256SUMS" >&2
+    while read -r hash parte; do cat -- "$parte"; done < "$raiz/diagnosticos/SHA256SUMS"
+) | zstd -dc | tar --no-same-owner -xf - -C "$tmp"
+(cd "$tmp" && sha256sum --check INDICES.sha256)
+while read -r hash arquivo; do
+    [[ "$arquivo" =~ ^busca/([a-z]+/)?[a-z0-9-]+\.(db|sqlite3)$ ]] || exit 2
+    mkdir -p "$(dirname "$arquivo")"
+    mv -n -- "$tmp/$arquivo" "$arquivo"
+done < "$tmp/INDICES.sha256"
+mv "$tmp/INDICES.sha256" .
+python3 ferramentas/realocar.py

@@ -1,0 +1,14 @@
+-r requirements-common.txt
+pywebview>=5.3.0; sys_platform == "win32"
+PySide6>=6.8,<7; sys_platform != "win32"
+dbus-fast>=5.2,<6; sys_platform == "linux"
+pywayland>=0.4.19,<0.5; sys_platform == "linux"
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+# Voz local opcional em requirements-voice.txt.
+# No Windows, SMTC pode ser adicionado com winrt-runtime, winrt-Windows.Foundation,
+# winrt-Windows.Foundation.Collections e winrt-Windows.Media.Control.
+python-xlib>=0.33; sys_platform == "linux"
+dnspython>=2.7,<3; sys_platform == "linux"
+h2>=4.2,<5; sys_platform == "linux"
+lxml>=5,<7; sys_platform == "linux"

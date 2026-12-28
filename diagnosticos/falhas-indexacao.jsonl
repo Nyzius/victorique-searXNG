@@ -1,0 +1,8 @@
+{"componente":"busca/gestor/sources.py","bibliotecas":["fc","la"],"erro":"ProxyError","investigar":"Distinguir falha do proxy, indisponibilidade do site e configuração do modo de rede."}
+{"componente":"busca/gestor/sources.py","bibliotecas":["imb"],"erro":"ParserError","investigar":"Validar o formato e a codificação antes da extração de texto."}
+{"componente":"busca/gestor/sources.py","bibliotecas":["imb"],"erro":"HTTP 403","investigar":"Respeitar a recusa do servidor e aplicar pausa."}
+{"componente":"busca/gestor/sources.py","bibliotecas":["portal","irb"],"erro":"HTTP 404","investigar":"Atualizar o catálogo antes de solicitar novamente o mesmo endereço."}
+{"componente":"busca/gestor/sources.py","bibliotecas":["portal"],"erro":"PDF incompleto","investigar":"Conferir a transferência e preservar a última versão válida."}
+{"componente":"busca/gestor","bibliotecas":["na"],"erro":"Texto patrístico incompleto","investigar":"Conferir o seletor HTML e o critério de aceitação."}
+{"componente":"busca/biblia.py","bibliotecas":["biblia"],"erro":"Lacunas de versículos","investigar":"Distinguir diferenças de numeração entre edições de falhas na extração."}
+{"componente":"busca/gestor/dicionarios.py","erro":"ValueError Texto ausente ou codificação inválida","investigar":"Verificar a origem e a codificação antes de gravar o verbete."}

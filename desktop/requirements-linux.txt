@@ -1,0 +1,11 @@
+-r requirements-common.txt
+PySide6>=6.8,<7
+dbus-fast>=5.2,<6; sys_platform == "linux"
+pywayland>=0.4.19,<0.5; sys_platform == "linux"
+python-xlib>=0.33; sys_platform == "linux"
+uv>=0.9
+cmake>=3.25
+ninja>=1.11
+dnspython>=2.7,<3
+h2>=4.2,<5
+lxml>=5,<7

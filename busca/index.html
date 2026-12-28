@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="search" type="application/opensearchdescription+xml" title="Victorique" href="/opensearch.xml">
+<title>Victorique · Pesquisa</title>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/avatar">
+<script defer src="/explore.js"></script><script defer src="/app.js"></script><script defer src="/study.js"></script><script defer src="/dictionary.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3 8 15 21L33 8l-10 4-5 9-5-9Z"/><path d="m18 3 3 5-3 5-3-5Z"/></svg>Victorique</a>
+<div class="actions"><button id="saved">Meu estudo</button><button id="libraries">Bibliotecas</button><button id="vpn" aria-label="Proton VPN" title="Carga dos servidores da Proton VPN"><span class="dot"></span><span id="vpnLabel">VPN</span></button><button id="monitor"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>Motores</button><a class="original" href="http://127.0.0.1:8888/" rel="noreferrer">SearXNG ↗</a></div></header>
+<main>
+<div hidden id="pinned"></div>
+<div class="hero"><img src="/avatar" alt=""><h1>O que vamos investigar?</h1></div>
+<form id="search" autocomplete="off">
+<div class="bar">
+<svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input maxlength="400" type="search" required autofocus id="q" placeholder="Pesquisar pelo SearXNG" aria-label="Termos de pesquisa">
+<button class="primary" aria-label="Pesquisar" title="Pesquisar"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</div>
+<div class="controls">
+<nav aria-label="Tipo de busca">
+<button type="button" data-profile="all" aria-pressed="false">Tudo</button>
+<button type="button" data-profile="web" aria-pressed="true">Web</button>
+<button type="button" data-profile="images" aria-pressed="false">Imagens</button>
+<button type="button" data-profile="videos" aria-pressed="false">Vídeos</button>
+<button type="button" data-profile="code" aria-pressed="false">Código</button>
+<button type="button" data-profile="papers" aria-pressed="false">Artigos</button>
+<button type="button" data-profile="books" aria-pressed="false">Livros</button>
+<button type="button" data-profile="works" aria-pressed="false">Obras</button>
+<button type="button" data-profile="dictionary" aria-pressed="false">Dicionário</button>
+<button type="button" data-profile="news" aria-pressed="false">Notícias</button>
+</nav>
+<label><input type="checkbox" id="autoOverview" checked> Síntese automática na Web</label>
+<select id="lang" aria-label="Idioma da pesquisa" title="PT-BR prioriza fontes brasileiras e em português. Todos desativa a preferência."><option value="pt-BR">PT-BR</option><option value="en">EN</option><option value="all">Todos</option></select>
+</div>
+<div id="allFilters" hidden><label><input id="onlyLocal" type="checkbox"> Só acervo local</label> · Obras e dicionários primeiro. As demais abas consultam fontes externas.</div>
+<div id="connectionOptions" hidden><label><input id="connectBible" type="checkbox" checked> Relacionar referências ao Catecismo, à Catena Áurea e a outras obras</label></div>
+<div id="dictionaryFilters" hidden>
+<div class="dictRow">
+<select id="dictionarySource" aria-label="Dicionário"><option value="">Todos os índices locais</option></select>
+<label><input type="checkbox" id="definitionMode"> Dentro das definições</label>
+<label><input type="checkbox" id="dictionaryExpand" checked> Incluir equivalentes</label>
+<button type="button" id="dictionaryAbout" class="read">Fontes</button>
+</div>
+<small id="dictionaryInfo"></small>
+</div>
+<select id="newsSource" hidden aria-label="Fonte de notícias">
+<option value="">Todas as fontes de notícias</option>
+<option value="vnews">Vatican News · RSS em português</option>
+</select>
+<select id="paperSource" hidden aria-label="Fontes de artigos">
+<option value="">Todas as fontes de artigos</option>
+<option value="vaticano">Vaticano · Catecismo e documentos pontifícios</option>
+<option value="fc">FreeCapitalists · Artigos de periódicos</option>
+<option value="filosofia">PhilPapers e PhilArchive</option>
+<option value="economia">IDEAS e EconPapers · RePEc</option>
+<option value="revistas de filosofia">Revistas de filosofia</option>
+<option value="revistas de economia">Revistas de economia</option>
+</select>
+<select id="bookSource" hidden aria-label="Fontes de livros">
+<option value="">Todas as fontes de livros</option>
+<option value="aq">Aquinas.cc</option>
+<option value="vaticano">Vaticano</option>
+<option value="biblia">Bíblia Católica · Ave-Maria</option>
+<option value="na">New Advent</option>
+<option value="portal">Portal Conservador</option>
+<option value="fc">FreeCapitalists · The Liberty Archive</option>
+<option value="irb">Instituto Rothbard Brasil</option>
+<option value="imb">Instituto Mises Brasil</option>
+<option value="ih">Instituto Hoppe</option>
+<option value="la">LibertyArchive.net</option>
+<option value="archive">Internet Archive</option>
+<option value="zlibrary">Z-Library</option>
+<option value="libgen">Library Genesis</option>
+<option value="catalogs">Google Livros e WorldCat</option>
+<option value="classics">Clássicos gratuitos</option>
+<option value="academic">Livros acadêmicos</option>
+</select>
+<div id="workFilters" hidden>
+<div id="resultMode" role="group" aria-label="Exibição da busca em obras">
+<button type="button" id="byBooks" aria-pressed="true">Livros</button>
+<button type="button" id="byPassages" aria-pressed="false">Pesquisa global</button>
+<small id="modeHelp">Abra um livro para ver o sumário completo.</small>
+</div>
+<select id="workSite" aria-label="Biblioteca"><option value="">Todas as bibliotecas</option><option value="aq">Aquinas.cc</option><option value="irb">Instituto Rothbard Brasil</option><option value="fc">FreeCapitalists</option></select>
+<select id="edition" aria-label="Idioma do texto"><option value="">Todos os idiomas</option><option value="pt">Só português</option><option value="en">Só inglês</option></select>
+<select id="workAuthor" aria-label="Autor"><option value="">Todos os autores</option></select>
+<select id="workBook" aria-label="Obra"><option value="">Todas as obras</option></select>
+<details id="advanced">
+<summary>Pesquisa avançada e seleção de bibliotecas</summary>
+<label class="translateWorks"><input id="translateWorks" type="checkbox" checked> Incluir inglês e equivalentes em latim e espanhol</label> <label><input id="themePriority" type="checkbox" checked> Preferência temática</label>
+<div class="researchFields">
+<select id="matchMode" aria-label="Correspondência"><option value="all">Todos os termos</option><option value="any">Qualquer termo</option><option value="exact">Frase exata</option></select>
+<select id="partRole" aria-label="Parte da obra"><option value="">Todas as partes</option><option value="texto">Texto principal</option><option value="sumario">Sumário</option><option value="indice">Índice</option><option value="notas">Seções com notas</option></select>
+<input id="phrase" placeholder="Exigir esta frase no trecho" maxlength="180" aria-label="Frase obrigatória">
+<input id="exclude" placeholder="Excluir palavras do trecho" maxlength="160" aria-label="Excluir palavras">
+<input id="inTitle" placeholder="No título da seção" maxlength="120" aria-label="Título da seção">
+<input id="metadata" placeholder="ISBN, ano, editora, tradutor…" maxlength="120" aria-label="Dados bibliográficos">
+</div><div id="scopeList"></div>
+<div class="studyBar"><button id="resetAdvanced" type="button" class="read">Limpar filtros</button><small id="scopeNote"></small></div>
+<small>A ordenação Semântica combina os termos e o sentido dos trechos. Use a frase obrigatória para restringir ambos.</small>
+</details>
+<small id="workCount" role="status"></small>
+</div>
+</form>
+<p id="intro">A pesquisa usa o SearXNG local. A tradução é local. A Victorique analisa os trechos da Web localmente com o Qwen.</p>
+<div class="tools" hidden id="tools"><p id="state" role="status"></p>
+<div class="actions"><select id="order" aria-label="Ordenação"><option value="base">Relevância</option><option value="semantic">Semântica · Nomic</option></select>
+<button id="refresh" title="Pesquisar sem usar o cache" aria-label="Atualizar busca">↻ Atualizar</button></div></div>
+<div class="actions sourceLinks" hidden id="sourceLinks"></div>
+<p class="note" hidden id="academic"></p>
+<section id="assistant" hidden>
+<div class="head"><img src="/avatar" alt=""><div><strong>Victorique</strong><small id="aiInfo">Análise local dos seis primeiros resultados</small></div>
+<label>Estilo <select id="studyStyle"><option value="natural">Victorique</option><option value="academic">Acadêmico</option><option value="scholastic">Disputa escolástica</option><option value="lullian">Arte luliana</option><option value="concrete">Dialética concreta</option><option value="debate">Debate</option><option value="compare">Comparação</option><option value="exegesis">Exegese</option></select></label>
+<label>Leitura <select id="studyDepth"><option value="quick">Rápida</option><option value="normal" selected>Normal</option><option value="deep">Aprofundada com revisão</option></select></label>
+<button type="button" id="sendStudy" class="read">Continuar na Victorique</button><button id="ask">Analisar pesquisa</button><button id="consult" class="read">Perguntar ao Qwen</button></div>
+<div id="answer" aria-live="polite"></div>
+<form id="follow" hidden autocomplete="off"><input id="moreQuery" maxlength="600" required aria-label="Pergunta sobre a pesquisa" placeholder="Pergunte à Victorique sobre essas fontes…"><button class="read" id="moreSend">Perguntar sobre estas fontes</button><button class="read" id="moreSearch" type="button">Pesquisar mais</button></form>
+</section>
+<div id="connections" hidden></div>
+<div id="results"></div>
+<div id="pages" hidden><button id="back">← Anterior</button><span id="number"></span><button id="next">Próxima →</button></div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+<div class="modalbar"><strong id="dialogTitle"></strong><button id="close" aria-label="Fechar">×</button></div>
+<div id="dialogBody"></div>
+</dialog>
+</body>
+</html>

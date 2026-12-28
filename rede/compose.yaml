@@ -1,0 +1,22 @@
+name: victorique-dev
+services:
+  core:
+    image: docker.io/searxng/searxng:latest
+    ports: ["127.0.0.1:8888:8888"]
+    depends_on: [valkey]
+    environment:
+      SEARXNG_BIND_ADDRESS: "0.0.0.0"
+      SEARXNG_PORT: "8888"
+      SEARXNG_BASE_URL: http://127.0.0.1:8888/
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?Execute python3 configurar.py}
+      SEARXNG_VALKEY_URL: valkey://valkey:6379/0
+    volumes:
+      - ./core-config:/etc/searxng:Z
+      - core-data:/var/cache/searxng
+  valkey:
+    image: docker.io/valkey/valkey:9-alpine
+    command: valkey-server --save 300 1 --save 60 1000 --loglevel warning
+    volumes: ["valkey-data:/data"]
+volumes:
+  core-data:
+  valkey-data:
