@@ -648,7 +648,7 @@ vpnButton.onclick=async()=>{
     if(data.status==="inactive"||data.status==="unavailable"){
       controls.append(el("p",data.status==="inactive"?"A identificação do servidor atual e a troca precisam de ativação no Docker.":"O controle local não respondeu. Verifique o Gluetun.","note"));
       if(data.status==="inactive"){
-        controls.append(el("code","Consulte LEIA-ME-IA.txt para configurar o controle local."));
+        controls.append(el("code","Consulte LEIA-ME-IA.md para configurar o controle local."));
       }
       return;
     }
